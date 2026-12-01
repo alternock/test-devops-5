@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Briefing editorial de las últimas noticias de ciberseguridad sobre nodejs, golang, php, aws, opencode y openrouter.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qH7dnHm019QRzKzSdJpqJpK/9cx0puuwYr0rHwzIAiE=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBmMTExNCIvPjxwYXRoIGQ9Ik0xNiA3bDcgM3Y2YzAgNS0zIDgtNyA5LTQtMS03LTQtNy05di02eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWJlNDliIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=">
   <title>Noticias de ciberseguridad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,29 @@
     }
 
     .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       padding-top: clamp(3rem, 8vw, 6rem);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(ellipse at 80% 35%, rgba(32, 91, 81, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+
+    .space-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      opacity: 0.85;
+      pointer-events: none;
     }
 
     .eyebrow {
@@ -332,6 +354,7 @@
 <body>
   <div class="wrap">
     <header class="hero">
+      <canvas class="space-canvas" aria-hidden="true"></canvas>
       <p class="eyebrow">Cyber threat briefing</p>
       <h1>Noticias de ciberseguridad</h1>
       <p class="subtitle">Selección curada de las últimas 2 noticias, priorizando brechas de datos y explotación activa.</p>
@@ -446,5 +469,155 @@
       Fuentes: Hacker News, GitHub Security Advisories, CISA KEV, The Hacker News, BleepingComputer, SecurityWeek y Help Net Security. Sin errores en la consulta.
     </footer>
   </div>
+  <script type="module" data-deploy-csp>
+    const hero = document.querySelector('.hero');
+    const canvas = document.querySelector('.space-canvas');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Simple vector illustrations become small Three.js sprites; no image downloads.
+    const illustrations = [
+      `<ellipse cx="32" cy="33" rx="25" ry="7" transform="rotate(-22 32 33)" fill="none" stroke="#b5dbd0" stroke-width="2"/><circle cx="32" cy="32" r="12" fill="#345c62" stroke="#a8d5ca" stroke-width="1.5"/><path d="M21 35c6 2 14 0 22-5" fill="none" stroke="#83beb0" stroke-width="2"/>`,
+      `<circle cx="32" cy="32" r="13" fill="#415668" stroke="#a9c4cc" stroke-width="1.5"/><path d="M21 27c5 2 7-4 11-2s2 5 8 4M25 39c5-4 7 2 13-2" fill="none" stroke="#85a8aa" stroke-width="2"/>`,
+      `<circle cx="32" cy="23" r="10" fill="#dce9df" stroke="#a1cfc2" stroke-width="1.5"/><path d="M25 21c2-5 12-5 14 0v5H25z" fill="#31565e"/><rect x="24" y="34" width="16" height="15" rx="5" fill="#c9ddd5"/><path d="M24 37l-6 6m22-6 6 6M28 48l-3 7m11-7 3 7" fill="none" stroke="#c9ddd5" stroke-width="4" stroke-linecap="round"/><path d="M28 39h8" stroke="#5b9e91" stroke-width="2"/>`,
+      `<path d="M32 8c8 6 11 15 9 26l-9 9-9-9C21 23 24 14 32 8z" fill="#c6ded8" stroke="#9ccbc0" stroke-width="1.5"/><circle cx="32" cy="24" r="4" fill="#3b6b70"/><path d="M23 32l-7 7 8-1m17-6 7 7-8-1" fill="#82b7aa"/><path d="M28 44l4 11 4-11" fill="#e8b775"/>`,
+      `<path d="M22 28c1-9 5-13 10-13s9 4 10 13" fill="#759f9a" stroke="#b7d8cd" stroke-width="1.5"/><ellipse cx="32" cy="31" rx="23" ry="7" fill="#a8c9c0" stroke="#d1e4d9" stroke-width="1.5"/><path d="M14 35c5 6 31 6 36 0" fill="#436c6a"/><circle cx="23" cy="32" r="1.5" fill="#e9c589"/><circle cx="32" cy="33" r="1.5" fill="#e9c589"/><circle cx="41" cy="32" r="1.5" fill="#e9c589"/>`,
+      `<path d="M16 23c0-9 7-14 16-14s16 5 16 14c0 11-10 23-16 27-6-4-16-16-16-27z" fill="#87b6a3" stroke="#c7dfcc" stroke-width="1.5"/><path d="M21 25c5-2 8 1 8 5-5 1-8-1-8-5zm22 0c-5-2-8 1-8 5 5 1 8-1 8-5z" fill="#263e42"/><path d="M28 39c3 2 5 2 8 0" fill="none" stroke="#426d62" stroke-width="1.5"/>`,
+      `<path d="M9 15l27 18M11 24l22 13M20 12l20 17" stroke="#79b9b1" stroke-width="2" stroke-linecap="round" opacity=".65"/><circle cx="42" cy="40" r="8" fill="#d0e5db"/><circle cx="42" cy="40" r="4" fill="#e9f4e8"/>`,
+      `<path d="M11 13l19 17M16 12l20 16M10 21l18 13" stroke="#cd9f78" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M31 26l11-2 9 8-1 12-10 7-11-4-5-10z" fill="#927d70" stroke="#d5b9a3" stroke-width="1.5"/><circle cx="35" cy="35" r="2.5" fill="#665c58"/><circle cx="43" cy="42" r="3" fill="#665c58"/>`,
+      `<ellipse cx="32" cy="32" rx="23" ry="10" transform="rotate(-28 32 32)" fill="none" stroke="#89b6bc" stroke-width="1.5" opacity=".7"/><path d="M14 37c5-9 27-17 36-11M17 42c8 5 27-4 31-13M21 33c3-4 15-8 21-6M25 37c4 2 11-1 14-4" fill="none" stroke="#bdd9d6" stroke-width="1.5" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#ebd2a2"/>`,
+      `<path d="M32 13l14 23-14-5-14 5z" fill="#b8d1ca" stroke="#d9e9dd" stroke-width="1.5"/><path d="M32 13v18M25 33l-2 9 9-5 9 5-2-9" fill="#4f8179"/><path d="M27 42l5 8 5-8" fill="#dab287"/>`
+    ];
+    const compactPositions = [
+      [0.64, 0.05], [0.80, 0.05], [0.94, 0.05],
+      [0.68, 0.49], [0.82, 0.49], [0.94, 0.49],
+      [0.68, 0.67], [0.82, 0.67], [0.94, 0.67], [0.85, 0.85]
+    ];
+
+    async function startSpace() {
+      if (!hero || !canvas) return;
+
+      try {
+        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+        renderer.setPixelRatio(1);
+        renderer.setClearColor(0x000000, 0);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(0, 1, 1, 0, 0.1, 100);
+        camera.position.z = 10;
+        const sprites = [];
+        const stars = new THREE.BufferGeometry();
+        const starCount = window.innerWidth < 640 ? 90 : 180;
+        const starPositions = new Float32Array(starCount * 3);
+        const starSeeds = Array.from({ length: starCount }, () => [Math.random(), Math.random()]);
+        stars.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: 0xb4d8ce, size: 1.5, transparent: true, opacity: 0.6, depthTest: false })));
+
+        let width = 1;
+        let height = 1;
+        let elapsed = 0;
+        let previous = 0;
+        let frame = 0;
+        let visible = true;
+
+        function draw() {
+          sprites.forEach(({ sprite, index, x, y, phase, speed, drift }) => {
+            const compact = width < 500;
+            const [positionX, positionY] = compact ? compactPositions[index] : [x, y];
+            const distance = compact ? drift * 0.5 : drift;
+            sprite.position.set(
+              width * positionX + Math.sin(elapsed * speed + phase) * distance,
+              height * (1 - positionY) + Math.cos(elapsed * speed * 0.8 + phase) * distance,
+              0
+            );
+            sprite.material.rotation = Math.sin(elapsed * speed * 0.5 + phase) * 0.12;
+          });
+          renderer.render(scene, camera);
+        }
+
+        function resize() {
+          width = Math.max(1, hero.clientWidth);
+          height = Math.max(1, hero.clientHeight);
+          camera.right = width;
+          camera.top = height;
+          camera.updateProjectionMatrix();
+          renderer.setSize(width, height, false);
+          starSeeds.forEach(([x, y], index) => {
+            starPositions[index * 3] = x * width;
+            starPositions[index * 3 + 1] = y * height;
+          });
+          stars.attributes.position.needsUpdate = true;
+          draw();
+        }
+
+        function tick(time) {
+          frame = 0;
+          if (!visible || document.hidden || motion.matches) return;
+          if (!previous) previous = time;
+          if (time - previous >= 50) {
+            elapsed += Math.min((time - previous) / 1000, 0.08);
+            previous = time;
+            draw();
+          }
+          frame = requestAnimationFrame(tick);
+        }
+
+        function updatePlayback() {
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+          previous = 0;
+          if (visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(tick);
+          else if (visible && !document.hidden) draw();
+        }
+
+        illustrations.forEach((art, index) => {
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${art}</svg>`;
+          const image = new Image();
+          image.onload = () => {
+            const textureCanvas = document.createElement('canvas');
+            textureCanvas.width = textureCanvas.height = 128;
+            textureCanvas.getContext('2d').drawImage(image, 0, 0, 128, 128);
+            const texture = new THREE.CanvasTexture(textureCanvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.needsUpdate = true;
+            const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false }));
+            const size = 30 + Math.random() * 12;
+            sprite.scale.set(size, size, 1);
+            scene.add(sprite);
+            sprites.push({
+              sprite,
+              index,
+              x: 0.48 + (index % 3) * 0.19 + Math.random() * 0.04,
+              y: 0.13 + Math.floor(index / 3) * 0.23 + Math.random() * 0.04,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.2 + Math.random() * 0.25,
+              drift: 4 + Math.random() * 7
+            });
+            if (visible && !document.hidden && (motion.matches || !frame)) draw();
+          };
+          image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        });
+
+        new ResizeObserver(resize).observe(hero);
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          updatePlayback();
+        }).observe(hero);
+        document.addEventListener('visibilitychange', updatePlayback);
+        motion.addEventListener('change', updatePlayback);
+        resize();
+        updatePlayback();
+      } catch {
+        // The page remains usable when WebGL or the optional module is unavailable.
+      }
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if ('requestIdleCallback' in window) requestIdleCallback(startSpace, { timeout: 800 });
+        else startSpace();
+      }, 1200);
+    }, { once: true });
+  </script>
 </body>
 </html>

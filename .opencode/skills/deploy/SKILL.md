@@ -10,14 +10,15 @@ description: Compila main.html en dist/index.html totalmente minificado ejecutan
 ## Flujo
 
 1. Edita `main.html` con los cambios.
-2. Desde la raíz del proyecto ejecuta:
+2. Si las dependencias aún no están instaladas, ejecuta `npm ci` en la raíz del proyecto.
+3. Desde la raíz del proyecto ejecuta:
 
    ```
    node minify.js
    ```
 
-3. El script crea `dist/` si no existe y escribe `dist/index.html`. Muestra los tamaños y el ahorro; aborta sin escribir si el resultado no parece un HTML válido.
-4. Verifica que `dist/index.html` empieza por `<!DOCTYPE html>` y termina en `</html>`.
+4. El script crea `dist/` si no existe y escribe `dist/index.html`. Minifica el JavaScript con Terser y actualiza el hash CSP del script marcado con `data-deploy-csp`. Muestra los tamaños y el ahorro; aborta sin escribir ante un error.
+5. Verifica que `dist/index.html` empieza por `<!DOCTYPE html>` y termina en `</html>`.
 
 ## Verificación opcional
 
@@ -34,4 +35,4 @@ node server.js
 - No editar `dist/index.html` directamente (es generado).
 - No minificar `server.js`.
 - Si cambia el diseño o el contenido, hazlo en `main.html` y vuelve a ejecutar `node minify.js`.
-- El script no requiere dependencias externas (solo Node.js).
+- El script requiere Node.js y las dependencias instaladas con `npm ci`.
