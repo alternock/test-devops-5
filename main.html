@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Briefing editorial de las últimas noticias de ciberseguridad sobre nodejs, golang, php, aws, opencode y openrouter.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBmMTExNCIvPjxwYXRoIGQ9Ik0xNiA3bDcgM3Y2YzAgNS0zIDgtNyA5LTQtMS03LTQtNy05di02eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWJlNDliIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=">
+  <title>Noticias de ciberseguridad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08090b;
+      --surface: #0f1114;
+      --surface-2: #14171b;
+      --border: #23272e;
+      --border-strong: #2f343c;
+      --text: #ecedef;
+      --muted: #9ba1aa;
+      --faint: #8a919b;
+      --accent: #5be49b;
+      --danger: #ff7a7a;
+      --danger-soft: rgba(255, 122, 122, 0.12);
+      --warn: #ffc66d;
+      --warn-soft: rgba(255, 198, 109, 0.12);
+      --radius: 18px;
+      --max: 1080px;
+      --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 480px at 50% -8%, rgba(91, 228, 155, 0.07), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(1.15rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5rem);
+    }
+
+    .hero {
+      padding-top: clamp(3rem, 8vw, 6rem);
+    }
+
+    .eyebrow {
+      margin: 0 0 1.25rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      max-width: 15ch;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.4rem, 6vw, 4.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.125rem);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      margin: 2.75rem 0 0;
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats > div {
+      padding: 0 1.5rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .stats > div:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .stats dt {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .stats dd {
+      margin: 0.4rem 0 0;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      line-height: 1.2;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      margin: clamp(3rem, 6vw, 4.5rem) 0 1.5rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.01em;
+    }
+
+    .techs {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--faint);
+    }
+
+    .techs span {
+      color: var(--muted);
+    }
+
+    .feed {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 1.75rem;
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .rank {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      line-height: 1;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .card h3 a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .card h3 a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .card h3 a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .summary {
+      margin: 0.7rem 0 0;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .summary code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.05em 0.35em;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1.1rem 1.5rem;
+      margin: 1.5rem 0 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .facts dt {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .facts dd {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge--alta,
+    .badge--critica {
+      color: var(--danger);
+      border-color: rgba(255, 122, 122, 0.35);
+      background: var(--danger-soft);
+    }
+
+    .badge--media {
+      color: var(--warn);
+      border-color: rgba(255, 198, 109, 0.35);
+      background: var(--warn-soft);
+    }
+
+    .badge--none {
+      color: var(--faint);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .score {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+    }
+
+    footer {
+      margin-top: clamp(3rem, 6vw, 4rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--faint);
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 640px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stats > div {
+        padding: 0.9rem 0;
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .stats > div:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .card {
+        grid-template-columns: 1fr;
+        gap: 0.75rem 0;
+      }
+
+      .rank {
+        font-size: 1.5rem;
+        color: var(--accent);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Cyber threat briefing</p>
+      <h1>Noticias de ciberseguridad</h1>
+      <p class="subtitle">Selección curada de las últimas 2 noticias, priorizando brechas de datos y explotación activa.</p>
+      <dl class="stats">
+        <div>
+          <dt>Consultado</dt>
+          <dd>2026-11-26 01:49 UTC</dd>
+        </div>
+        <div>
+          <dt>Ventana</dt>
+          <dd>7 días</dd>
+        </div>
+        <div>
+          <dt>Candidatas analizadas</dt>
+          <dd>85</dd>
+        </div>
+      </dl>
+    </header>
+
+    <main>
+      <section aria-labelledby="sec-titulo">
+        <div class="section-head">
+          <h2 id="sec-titulo"><span aria-hidden="true">🛡️</span> Últimos incidentes</h2>
+          <p class="techs">Tecnologías: <span>nodejs · golang · php · aws · opencode · openrouter</span></p>
+        </div>
+
+        <div class="feed">
+          <article class="card">
+            <span class="rank" aria-hidden="true">01</span>
+            <div>
+              <h3>
+                <a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/" target="_blank" rel="noopener noreferrer">Hackers now exploit critical Drupal RCE flaw to hijack sites</a>
+              </h3>
+              <p class="summary">El equipo de seguridad de Drupal confirma que una vulnerabilidad crítica que permite secuestrar sitios sin parchear se explota activamente desde el jueves.</p>
+              <dl class="facts">
+                <div>
+                  <dt>Tecnología</dt>
+                  <dd><span class="tag">php</span></dd>
+                </div>
+                <div>
+                  <dt>Tipo</dt>
+                  <dd><span class="tag">hacking/exploit</span></dd>
+                </div>
+                <div>
+                  <dt>Severidad</dt>
+                  <dd><span class="badge badge--none">Sin dato</span></dd>
+                </div>
+                <div>
+                  <dt>CVE</dt>
+                  <dd><span class="mono">—</span></dd>
+                </div>
+                <div>
+                  <dt>Fuente</dt>
+                  <dd>BleepingComputer</dd>
+                </div>
+                <div>
+                  <dt>Fecha</dt>
+                  <dd>2026-11-25 · 10:10 UTC</dd>
+                </div>
+                <div>
+                  <dt>Puntuación</dt>
+                  <dd><span class="score">205</span></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="rank" aria-hidden="true">02</span>
+            <div>
+              <h3>
+                <a href="https://github.com/advisories/GHSA-x7xj-4j4f-88xr" target="_blank" rel="noopener noreferrer">Git LFS may leak HTTP headers after redirections</a>
+              </h3>
+              <p class="summary">Git LFS podría reenviar cabeceras HTTP a un host distinto tras una redirección. Las cabeceras <code>Authorization</code> nunca se reenvían indebidamente, pero las <code>Cookie</code> sí podían filtrarse.</p>
+              <dl class="facts">
+                <div>
+                  <dt>Tecnología</dt>
+                  <dd><span class="tag">golang</span></dd>
+                </div>
+                <div>
+                  <dt>Tipo</dt>
+                  <dd><span class="tag">violación de datos</span></dd>
+                </div>
+                <div>
+                  <dt>Severidad</dt>
+                  <dd><span class="badge badge--alta">alta</span></dd>
+                </div>
+                <div>
+                  <dt>CVE</dt>
+                  <dd><span class="mono">CVE-2026-69261</span></dd>
+                </div>
+                <div>
+                  <dt>Fuente</dt>
+                  <dd>GitHub Advisory</dd>
+                </div>
+                <div>
+                  <dt>Fecha</dt>
+                  <dd>2026-11-20 · 14:49 UTC</dd>
+                </div>
+                <div>
+                  <dt>Puntuación</dt>
+                  <dd><span class="score">205</span></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Fuentes: Hacker News, GitHub Security Advisories, CISA KEV, The Hacker News, BleepingComputer, SecurityWeek y Help Net Security. Sin errores en la consulta.
+    </footer>
+  </div>
+</body>
+</html>
